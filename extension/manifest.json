@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "타오바오 번역",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "타오바오와 티몰의 상세 이미지와 글자를 내 PC의 Claude, Codex, Gemini로 번역합니다.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAya5mKBASth+v8Qx27SzynEQjJapi+46NJUvLkpBmSa7DunLPP/xa9GKDNMXCEBbWjnZJPwuhp85I45fVAPAFnzgCydNthSlawhWYLl+1+1oi6kPpB1sQeEW6pALtK79SIQLGNXwVO9TnkC2fioJSvFDIYkf+SUt9AL/8xnu6X1s2vlwxKVUIOjq85qR7j6kp0owssfc2au8tA0NsrA3ACXwX1XRLp2nbXfDMxnlcV59To9uh9QIpTqBqHrr4J4k70+k4zs2I0oF+HZOGQzTx24H5isvkvoPHvCEahtTovU8bOl0f8K69Ti4wFxrZyT379yiJt5gGgrsZ24FJ4EgXmwIDAQAB",
   "permissions": [

@@ -24,10 +24,23 @@ try {
   if (!newer(next.version, now.version)) {
     console.log(`이미 최신 버전입니다 (${now.version}).`);
   } else {
-    fs.cpSync(files, root, { recursive: true, force: true });
+    // 버전이 적힌 파일은 마지막에 바꾼다. 중간에 실패해도 다시 실행하면 처음부터 덮어쓴다.
+    const last = path.join('extension', 'manifest.json');
+    try {
+      fs.cpSync(files, root, { recursive: true, force: true, filter: (src) => path.relative(files, src) !== last });
+      fs.copyFileSync(path.join(files, last), path.join(root, last));
+    } catch (e) {
+      throw new Error(`파일을 바꾸지 못했습니다 (${e.code ?? e.message}). 이 폴더의 파일을 연 프로그램을 닫고 update.bat을 다시 실행해 주세요.`);
+    }
     console.log(`${now.version}에서 ${next.version}(으)로 바꿨습니다.\n`);
     const auto = spawnSync('reg', ['query', 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run', '/v', 'TaobaoTranslator'], { windowsHide: true }).status === 0;
-    if (auto && !process.env.TIT_ZIP) spawnSync(process.execPath, [path.join(root, 'helper/autostart.mjs'), 'on'], { stdio: 'inherit' });
+    if (auto && !process.env.TIT_ZIP) {
+      const on = spawnSync(process.execPath, [path.join(root, 'helper/autostart.mjs'), 'on'], { stdio: 'inherit' });
+      if (on.status !== 0) {
+        process.exitCode = 1;
+        console.log('파일은 바꿨지만 도우미를 새로 켜지 못했습니다. 컴퓨터를 다시 시작하거나, 위 안내대로 한 뒤 autostart-on.bat을 실행해 주세요.');
+      }
+    }
     else console.log('도우미를 start.bat으로 켜 두었다면 그 창을 닫고 다시 켜 주세요.');
     console.log('\n마지막으로 할 일:\n 1. 주소창에 whale://extensions (크롬은 chrome://extensions)를 열고 "타오바오 번역"의 새로고침 버튼을 누릅니다.\n 2. 열려 있는 타오바오, 티몰 페이지를 새로고침(F5)합니다.');
   }

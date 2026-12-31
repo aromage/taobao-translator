@@ -20,7 +20,7 @@
 | AI | 설치 명령 | 로그인 명령 | 필요한 계정 |
 |---|---|---|---|
 | [Claude Code](https://code.claude.com/docs/en/setup) | `irm https://claude.ai/install.ps1 \| iex` | `claude` | Claude Pro 이상(무료 요금제는 안 됨) |
-| [Codex](https://github.com/openai/codex) | `irm https://chatgpt.com/codex/install.ps1 \| iex` | `codex` | ChatGPT Plus 이상 |
+| [Codex](https://github.com/openai/codex) | `irm https://chatgpt.com/codex/install.ps1 \| iex` | `codex` | ChatGPT 계정(무료는 한도가 적음) |
 | [Gemini (Antigravity CLI)](https://antigravity.google/docs/cli-install) | `irm https://antigravity.google/cli/install.ps1 \| iex` | `agy` | Google 계정 |
 
 ### 3. 번역기 내려받기
@@ -45,15 +45,17 @@
 
 ## 업데이트
 
-1. **`update.bat`**을 두 번 누릅니다. 새 버전이 있으면 받아서 바꿔 줍니다.
-2. `whale://extensions`에서 "타오바오 번역"의 새로고침 버튼을 누릅니다.
+1. **`update.bat`**을 두 번 누릅니다. 새 버전이 있으면 받아서 바꿔 줍니다. 도우미를 `start.bat`으로 켜 두었다면 그 검은 창을 닫고 다시 켭니다.
+2. `whale://extensions` (크롬은 `chrome://extensions`)에서 "타오바오 번역"의 새로고침 버튼을 누릅니다.
 3. 열려 있는 타오바오, 티몰 페이지를 새로고침(F5)합니다.
+
+파일로 직접 받은 예전 버전이라 폴더에 `update.bat`이 없다면, 설치 3번의 파일을 받아 원래 폴더에 덮어쓰고 `autostart-on.bat`을 실행한 뒤 위의 2번과 3번을 하세요. 다음부터는 `update.bat`을 쓰면 됩니다.
 
 폴더를 옮겼다면 `autostart-on.bat`을 다시 실행하고, 4번처럼 `extension` 폴더를 다시 넣습니다.
 
 ## 지우기
 
-`autostart-off.bat`을 실행하고, `whale://extensions`에서 "타오바오 번역"을 삭제한 뒤 폴더를 지웁니다.
+`autostart-off.bat`을 실행하고, `whale://extensions` (크롬은 `chrome://extensions`)에서 "타오바오 번역"을 삭제한 뒤 폴더를 지웁니다.
 
 ## 쓰기
 

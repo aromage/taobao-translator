@@ -20,8 +20,8 @@ if (process.platform !== 'win32') { console.log('윈도우에서만 쓸 수 있�
 
 if (process.argv[2] === 'off') {
   spawnSync('reg', ['delete', KEY, '/v', NAME, '/f'], { windowsHide: true });
-  await stop();
-  console.log('자동 실행을 해제하고 도우미를 껐습니다. 필요할 때 start.bat으로 켜세요.');
+  if (await stop()) console.log('자동 실행을 해제하고 도우미를 껐습니다. 필요할 때 start.bat으로 켜세요.');
+  else { console.log('자동 실행은 해제했지만 예전 도우미가 아직 켜져 있습니다. 그 검은 창을 닫거나 컴퓨터를 다시 시작해 주세요.'); process.exitCode = 1; }
 } else {
   if (!(await stop())) { console.log('예전 도우미가 켜져 있습니다. 그 검은 창을 닫고 다시 실행해 주세요.'); process.exit(1); }
   // Node를 새 버전으로 바꿔도 되도록 경로 대신 이름만 적는다. 배치 파일을 거치면 띄어쓰기가 있는 폴더에서 켜지지 않는다.
@@ -31,5 +31,7 @@ if (process.argv[2] === 'off') {
   if (added.status !== 0) { console.log('시작 프로그램에 등록하지 못했습니다.'); process.exit(1); }
   spawn(process.execPath, [server], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
   await sleep(1500);
-  console.log((await call('/engines')) ? '등록했습니다. 이제 윈도우를 켜면 도우미가 창 없이 켜집니다. 지금도 켜져 있습니다.' : '등록했지만 도우미가 켜지지 않았습니다. start.bat을 실행해 오류를 확인해 주세요.');
+  const alive = await call('/engines');
+  if (!alive) process.exitCode = 1;
+  console.log(alive ? '등록했습니다. 이제 윈도우를 켜면 도우미가 창 없이 켜집니다. 지금도 켜져 있습니다.' : '등록했지만 도우미가 켜지지 않았습니다. start.bat을 실행해 오류를 확인해 주세요.');
 }
